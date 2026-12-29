@@ -1,0 +1,1058 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AmanPlay - Play, Learn & Grow</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --pink: #ffb6c9;
+    --yellow: #ffe28a;
+    --blue: #a9dcff;
+    --purple: #d6c0ff;
+    --green: #bcebc9;
+    --orange: #ffc99e;
+    --dark: #46536b;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito', Arial, sans-serif;
+    background: linear-gradient(135deg, #fff4f7, #edf8ff, #fff9e8);
+    color: var(--dark);
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(100deg, #ffb6c9, #cbbaff, #a9dcff);
+    padding: 17px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 12px #ddd;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 29px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin: 2px;
+    font-weight: 700;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    min-height: 80vh;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 28px;
+    box-shadow: 0 8px 25px #dce3ec;
+    overflow: hidden;
+}
+
+.screen {
+    display: none;
+    animation: appear .3s ease;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 900;
+    margin: 8px 0 18px;
+    color: #6874a5;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 900;
+    color: #66718f;
+    margin: 10px 0;
+}
+
+p {
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.hero {
+    background: linear-gradient(135deg, #ffe3ec, #e7dcff, #d9f1ff);
+    padding: 25px 15px;
+    border-radius: 22px;
+    text-align: center;
+    margin: 15px 0;
+    border: 3px solid white;
+    font-size: 22px;
+    font-weight: 900;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero .emoji {
+    font-size: 55px;
+    margin-bottom: 8px;
+}
+
+.card {
+    padding: 16px;
+    border-radius: 20px;
+    margin: 13px 0;
+    background: #fff5f8;
+    border: 2px solid #ffe1eb;
+}
+
+.card.blue {
+    background: #eff8ff;
+    border-color: #d2ecff;
+}
+
+.card.yellow {
+    background: #fff9e9;
+    border-color: #ffebaf;
+}
+
+.card.green {
+    background: #effbf1;
+    border-color: #d2f0d8;
+}
+
+.card.purple {
+    background: #f6f0ff;
+    border-color: #e6d9ff;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin: 7px 0;
+    border: none;
+    border-radius: 17px;
+    background: #8eabf7;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #718ac9;
+    transition: .2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+button.pink {
+    background: #ff9fbb;
+    box-shadow: 0 4px 0 #e47d9c;
+}
+
+button.yellow {
+    background: #ffc95c;
+    box-shadow: 0 4px 0 #e4a83d;
+    color: #654e35;
+}
+
+button.green {
+    background: #79c99a;
+    box-shadow: 0 4px 0 #54a875;
+}
+
+button.purple {
+    background: #b59ae9;
+    box-shadow: 0 4px 0 #9278c6;
+}
+
+button.secondary {
+    background: #f0f2f8;
+    box-shadow: 0 3px 0 #d4d8e3;
+    color: #65708a;
+}
+
+button.selected {
+    outline: 3px solid #7fba99;
+    background: #79c99a;
+    color: white;
+}
+
+input[type="password"],
+input[type="text"] {
+    width: 100%;
+    padding: 14px;
+    border-radius: 14px;
+    border: 2px solid #e1d8f5;
+    font-family: inherit;
+    font-size: 17px;
+    text-align: center;
+    margin: 10px 0;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #ff9fbb;
+}
+
+input[type="checkbox"] {
+    accent-color: #79c99a;
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+label {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.shape-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.shape {
+    background: #fff8e8;
+    border: 3px solid white;
+    border-radius: 19px;
+    padding: 14px 5px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #e6e6e6;
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.shape:hover {
+    transform: scale(1.05);
+}
+
+.circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #70baff;
+    margin: 0 auto 10px;
+}
+
+.square {
+    width: 58px;
+    height: 58px;
+    background: #ff9cba;
+    margin: 0 auto 10px;
+    border-radius: 8px;
+}
+
+.triangle {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 58px solid #ffd166;
+    margin: 0 auto 10px;
+}
+
+.status {
+    padding: 14px;
+    border-radius: 15px;
+    background: #e5f8e9;
+    color: #39885a;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.notice {
+    background: #fff4d8;
+    padding: 14px;
+    border-radius: 15px;
+    font-size: 13px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    background: #fff0f5;
+    padding: 8px;
+    border-radius: 20px;
+    margin-top: 22px;
+}
+
+nav button {
+    width: 31%;
+    margin: 0;
+    padding: 9px 2px;
+    background: transparent;
+    color: #67738c;
+    box-shadow: none;
+    font-size: 12px;
+}
+
+nav button:hover {
+    background: #ffe0eb;
+    transform: none;
+}
+
+#feedback {
+    text-align: center;
+    font-weight: 900;
+    padding: 15px;
+    background: #fff1d4;
+    border-radius: 15px;
+    margin: 12px 0;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #a1a6b7;
+    font-size: 12px;
+}
+
+.small {
+    font-size: 12px;
+    color: #858ca0;
+}
+
+@media(max-width: 480px) {
+    .container {
+        margin: 10px auto;
+        border-radius: 22px;
+        width: calc(100% - 16px);
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌈 AmanPlay 🌈</h1>
+    <p>Play • Learn • Grow</p>
+</header>
+
+<div class="container">
+
+<!-- 1. HOME HUB -->
+<section id="home" class="screen active">
+
+<h2>Welcome, Little Learner! 🥰</h2>
+
+<div class="hero">
+    <div class="emoji">🧸🌈</div>
+    A Happy Place to Learn!
+    <p>Explore, discover and have fun!</p>
+</div>
+
+<div class="card yellow">
+    <h3>⭐ Ready for an Adventure?</h3>
+    <p>Let's learn new things together!</p>
+</div>
+
+<button class="pink" onclick="showScreen('setup')">
+    🎨 Toddler Mode - Play & Learn
+</button>
+
+<button class="purple" onclick="showScreen('pin')">
+    🔒 Caregiver Corner
+</button>
+
+<button class="secondary" onclick="showScreen('offline')">
+    📦 Offline Packs & Settings
+</button>
+
+</section>
+
+
+<!-- 2. LANGUAGE AND PACK SETUP -->
+<section id="setup" class="screen">
+
+<h2>🌍 Choose Your Language</h2>
+
+<div class="card purple">
+
+<h3>Which language do you prefer?</h3>
+
+<div id="languages">
+    <button class="secondary" onclick="chooseLanguage(this,'Arabic')">
+        🇸🇦 Arabic (العربية) 🔊
+    </button>
+
+    <button class="secondary selected" onclick="chooseLanguage(this,'English')">
+        🇬🇧 English 🔊
+    </button>
+
+    <button class="secondary" onclick="chooseLanguage(this,'Hausa')">
+        🌍 Hausa 🔊
+    </button>
+
+    <button class="secondary" onclick="chooseLanguage(this,'Swahili')">
+        🌍 Swahili 🔊
+    </button>
+</div>
+
+</div>
+
+<h2>📚 Learning Packs</h2>
+
+<div class="card yellow">
+    <label>
+        <input type="checkbox" id="pack1" checked>
+        🎨 Colors & Shapes
+    </label>
+    <p>15 MB • Ready Offline</p>
+</div>
+
+<div class="card blue">
+    <label>
+        <input type="checkbox" id="pack2">
+        📖 Calm Stories
+    </label>
+    <p>12 MB • Available</p>
+</div>
+
+<div class="card green">
+    <label>
+        <input type="checkbox" id="pack3">
+        🔢 Counting & Words
+    </label>
+    <p>18 MB • Available</p>
+</div>
+
+<button class="pink" onclick="showScreen('preparation')">
+    Confirm & Continue ➜
+</button>
+
+<button class="secondary" onclick="showScreen('home')">
+    ← Back
+</button>
+
+</section>
+
+
+<!-- 3. SESSION PREPARATION -->
+<section id="preparation" class="screen">
+
+<h2>⚙️ Session Preparation</h2>
+
+<div class="hero">
+    <div class="emoji">🎨</div>
+    Let's Get Ready!
+    <p>Prepare your learning session.</p>
+</div>
+
+<div class="card blue">
+    <h3>🔊 Volume Limit</h3>
+    <label>Soft & Gentle Volume</label>
+    <input type="range" min="0" max="100"
+    id="volume" value="40">
+    <p>Volume: <b><span id="volumeValue">40</span>%</b></p>
+</div>
+
+<div class="card green">
+    <h3>🔋 Battery Saver</h3>
+    <label>
+        <input type="checkbox" id="battery" checked>
+        Dim Screen Mode
+    </label>
+    <p class="small">Helps save device battery.</p>
+</div>
+
+<div class="status">
+    ✓ Verified Offline (Demo)
+</div>
+
+<button class="green" onclick="startToddler()">
+    🚀 Start Toddler Mode
+</button>
+
+<button class="secondary" onclick="showScreen('setup')">
+    ← Back
+</button>
+
+</section>
+
+
+<!-- 4. TODDLER MODE -->
+<section id="toddler" class="screen">
+
+<h2>🎉 Let's Play & Learn!</h2>
+
+<div class="hero">
+    <div class="emoji">🐻</div>
+    Hello, Little Explorer!
+    <p>What would you like to do today?</p>
+</div>
+
+<div class="card yellow">
+    <h3>🎨 Colors & Shapes</h3>
+    <p>Discover beautiful colors and fun shapes!</p>
+    <button class="pink" onclick="showScreen('activity')">
+        Let's Explore! 🌟
+    </button>
+</div>
+
+<div class="card blue">
+    <h3>📖 Calm Stories</h3>
+    <p>Relax with gentle sounds and stories.</p>
+    <button class="purple" onclick="playStory()">
+        🔊 Play Calm Story
+    </button>
+</div>
+
+<button class="secondary" onclick="showScreen('home')">
+    🏠 Home
+</button>
+
+<button class="secondary" id="exitButton"
+    onpointerdown="startExit()"
+    onpointerup="cancelExit()"
+    onpointerleave="cancelExit()"
+    onpointercancel="cancelExit()"
+    onclick="exitCaregiver()">
+    🔒 Hold 3 Seconds for Caregiver Exit
+</button>
+
+</section>
+
+
+<!-- 5. ACTIVITY SCREEN -->
+<section id="activity" class="screen">
+
+<h2>🎨 Colors & Shapes</h2>
+
+<div class="hero">
+    <div class="emoji">⭐</div>
+    Find the Circle!
+    <p>Can you find the correct shape?</p>
+</div>
+
+<div class="shape-grid">
+
+<div class="shape" onclick="checkAnswer('circle')">
+    <div class="circle"></div>
+    Blue Circle
+</div>
+
+<div class="shape" onclick="checkAnswer('square')">
+    <div class="square"></div>
+    Pink Square
+</div>
+
+<div class="shape" onclick="checkAnswer('triangle')">
+    <div class="triangle"></div>
+    Yellow Triangle
+</div>
+
+</div>
+
+<div id="feedback">
+    👆 Tap the circle!
+</div>
+
+<button class="yellow" onclick="nextActivity()">
+    Next Activity ➜
+</button>
+
+<button class="secondary" onclick="showScreen('toddler')">
+    ← Back to Activities
+</button>
+
+</section>
+
+
+<!-- 6. CAREGIVER PIN -->
+<section id="pin" class="screen">
+
+<h2>🔐 Caregiver Corner</h2>
+
+<div class="hero">
+    <div class="emoji">🔒</div>
+    Grown-ups Only!
+    <p>Enter your PIN to access settings.</p>
+</div>
+
+<div class="card purple">
+
+<h3 style="text-align:center;">
+    Enter Your 4-Digit PIN
+</h3>
+
+<input type="password" id="pinInput"
+maxlength="4" inputmode="numeric"
+placeholder="••••">
+
+<button class="purple" onclick="checkPIN()">
+    Unlock 🔓
+</button>
+
+<p class="small" style="text-align:center;">
+    Demo PIN: 1234
+</p>
+
+</div>
+
+<button class="secondary" onclick="showScreen('home')">
+    ← Back to Home
+</button>
+
+</section>
+
+
+<!-- CAREGIVER DASHBOARD -->
+<section id="caregiver" class="screen">
+
+<h2>👨‍👩‍👧 Caregiver Dashboard</h2>
+
+<div class="hero">
+    <div class="emoji">💗</div>
+    Welcome, Caregiver!
+    <p>Manage your child's learning experience.</p>
+</div>
+
+<div class="card yellow">
+    <h3>📚 Learning Packs</h3>
+    <button class="yellow" onclick="showScreen('setup')">
+        Manage Learning Packs
+    </button>
+</div>
+
+<div class="card blue">
+    <h3>⚙️ Device Settings</h3>
+    <button onclick="showScreen('preparation')">
+        Battery & Volume Settings
+    </button>
+</div>
+
+<div class="card green">
+    <h3>📋 Session Summary</h3>
+    <button class="green" onclick="showScreen('summary')">
+        View Session Summary
+    </button>
+</div>
+
+<div class="card purple">
+    <h3>📦 Offline Status</h3>
+    <button class="purple" onclick="showScreen('offline')">
+        View Offline Status
+    </button>
+</div>
+
+<button class="secondary" onclick="showScreen('home')">
+    Exit Caregiver Corner
+</button>
+
+</section>
+
+
+<!-- 7. SESSION SUMMARY -->
+<section id="summary" class="screen">
+
+<h2>📋 Session Summary</h2>
+
+<div class="status">
+    ✓ Ready to Hand Over!
+</div>
+
+<div class="card yellow" id="summaryDetails">
+
+<p>👶 Selected Learner: Toddler</p>
+<p>🎨 Active Pack: Colors & Shapes</p>
+<p>🌍 Language: English</p>
+<p>📦 Offline Status: Verified Offline</p>
+<p>🔋 Battery Mode: Dim Screen</p>
+
+</div>
+
+<div class="notice">
+    🌟 Device is ready for offline play.
+    Caregiver settings and external links
+    are protected in Toddler Mode.
+</div>
+
+<button class="pink" onclick="showScreen('toddler')">
+    🔒 Lock & Hand to Toddler
+</button>
+
+<button class="secondary" onclick="showScreen('preparation')">
+    Edit Settings
+</button>
+
+</section>
+
+
+<!-- 8. CALM AUDIO & OFFLINE STATUS -->
+<section id="offline" class="screen">
+
+<h2>🎵 Calm Audio & Offline Status</h2>
+
+<div class="status">
+    ✓ Offline Play Ready
+    <p>Storage Available: 1.2 GB Free</p>
+</div>
+
+<div class="card purple">
+    <h3>🎶 Calm Audio Features</h3>
+
+    <label>
+        <input type="checkbox" id="softAudio" checked>
+        Soft Volume Default
+    </label>
+
+    <p class="small">Gentle sounds and calm audio.</p>
+
+    <label>
+        <input type="checkbox" id="dimAudio" checked>
+        Dimmed Screen Audio Mode
+    </label>
+
+    <button class="purple" onclick="playStory()">
+        🔊 Audio Preview Test
+    </button>
+</div>
+
+<h3>📦 Offline Packs Cache</h3>
+
+<div class="card yellow">
+    <p>🎨 Pack 1: Colors & Shapes ✓ Cached</p>
+    <p>📖 Pack 2: Calm Stories ✓ Cached</p>
+    <p>🔢 Pack 3: Counting & Words - In Queue</p>
+</div>
+
+<button class="pink" onclick="downloadDemo()">
+    ⬇ Download Queue / Update
+</button>
+
+<button class="secondary" onclick="showScreen('caregiver')">
+    ← Back to Caregiver Dashboard
+</button>
+
+</section>
+
+
+<!-- BOTTOM NAVIGATION -->
+<nav>
+    <button onclick="showScreen('home')">
+        🏠<br>Home
+    </button>
+
+    <button onclick="showScreen('setup')">
+        📚<br>Packs
+    </button>
+
+    <button onclick="showScreen('pin')">
+        👨‍👩‍👧<br>Caregiver
+    </button>
+</nav>
+
+</div>
+
+<footer>
+    🌈 AmanPlay - Play, Learn & Grow 🌈
+</footer>
+
+
+<script>
+
+// SCREEN NAVIGATION
+
+function showScreen(id) {
+
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+
+    document.getElementById(id).classList.add('active');
+
+    window.scrollTo(0, 0);
+}
+
+
+// LANGUAGE SELECTION
+
+let selectedLanguage = "English";
+
+function chooseLanguage(button, language) {
+
+    selectedLanguage = language;
+
+    document.querySelectorAll('#languages button').forEach(btn => {
+        btn.classList.remove('selected');
+    });
+
+    button.classList.add('selected');
+
+}
+
+
+// VOLUME CONTROL
+
+document.getElementById('volume').addEventListener('input', function() {
+
+    document.getElementById('volumeValue').textContent = this.value;
+
+});
+
+
+// START TODDLER MODE AND GENERATE SUMMARY
+
+function startToddler() {
+
+    let packs = [];
+
+    if(document.getElementById('pack1').checked)
+        packs.push("Colors & Shapes");
+
+    if(document.getElementById('pack2').checked)
+        packs.push("Calm Stories");
+
+    if(document.getElementById('pack3').checked)
+        packs.push("Counting & Words");
+
+    if(packs.length === 0) {
+        alert("Please select at least one learning pack!");
+        return;
+    }
+
+    let battery = document.getElementById('battery').checked
+        ? "Enabled" : "Disabled";
+
+    document.getElementById('summaryDetails').innerHTML = `
+        <p>👶 Selected Learner: Toddler</p>
+        <p>🎨 Active Packs: ${packs.join(", ")}</p>
+        <p>🌍 Language: ${selectedLanguage}</p>
+        <p>🔊 Volume: ${document.getElementById('volume').value}%</p>
+        <p>🔋 Battery Saver: ${battery}</p>
+        <p>📦 Offline Status: Verified Offline (Demo)</p>
+    `;
+
+    showScreen('summary');
+
+}
+
+
+// CAREGIVER PIN
+
+function checkPIN() {
+
+    let pin = document.getElementById('pinInput').value;
+
+    if(pin === "1234") {
+
+        alert("Welcome to Caregiver Corner!");
+
+        document.getElementById('pinInput').value = "";
+
+        showScreen('caregiver');
+
+    } else {
+
+        alert("Incorrect PIN. Please try again!");
+
+        document.getElementById('pinInput').value = "";
+
+    }
+
+}
+
+
+// SHAPE ACTIVITY
+
+let questionNumber = 1;
+
+function checkAnswer(answer) {
+
+    let feedback = document.getElementById('feedback');
+
+    if(answer === 'circle') {
+
+        feedback.innerHTML = "🎉 Wonderful! You found the circle! ⭐";
+
+        feedback.style.background = "#dff8e5";
+
+    } else {
+
+        feedback.innerHTML = "💗 Good try! Let's find the circle!";
+
+        feedback.style.background = "#fff1d4";
+
+    }
+
+}
+
+
+// NEXT ACTIVITY
+
+function nextActivity() {
+
+    questionNumber++;
+
+    if(questionNumber === 2) {
+
+        document.querySelector('.hero').innerHTML =
+        '<div class="emoji">💖</div>Find the Pink Square!<p>Can you spot it?</p>';
+
+        document.querySelectorAll('.shape').forEach(shape => {
+            shape.onclick = null;
+        });
+
+        document.querySelectorAll('.shape')[0].onclick =
+            () => answerShape('wrong');
+
+        document.querySelectorAll('.shape')[1].onclick =
+            () => answerShape('correct');
+
+        document.querySelectorAll('.shape')[2].onclick =
+            () => answerShape('wrong');
+
+    } else {
+
+        questionNumber = 1;
+
+        document.querySelector('.hero').innerHTML =
+        '<div class="emoji">⭐</div>Find the Circle!<p>Can you find the correct shape?</p>';
+
+        document.querySelectorAll('.shape')[0].onclick =
+            () => checkAnswer('circle');
+
+        document.querySelectorAll('.shape')[1].onclick =
+            () => checkAnswer('square');
+
+        document.querySelectorAll('.shape')[2].onclick =
+            () => checkAnswer('triangle');
+
+    }
+
+    document.getElementById('feedback').innerHTML =
+        "👆 Choose the correct shape!";
+
+}
+
+function answerShape(result) {
+
+    document.getElementById('feedback').innerHTML =
+        result === 'correct'
+        ? "🎉 Amazing! You found the pink square!"
+        : "💗 Good try! Look for the pink square!";
+
+}
+
+
+// CALM STORY AUDIO PREVIEW
+
+function playStory() {
+
+    if(!('speechSynthesis' in window)) {
+        alert("Audio preview is not supported by this browser.");
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    let speech = new SpeechSynthesisUtterance(
+        "Welcome to AmanPlay! Relax, take a deep breath and enjoy your calm story time."
+    );
+
+    speech.volume = 0.4;
+    speech.rate = 0.8;
+    speech.pitch = 1.1;
+
+    window.speechSynthesis.speak(speech);
+
+}
+
+
+// DOWNLOAD QUEUE DEMONSTRATION
+
+function downloadDemo() {
+
+    alert(
+        "Your download queue has been updated! " +
+        "This is a demonstration. Actual offline downloads " +
+        "require additional application development."
+    );
+
+}
+
+
+// CAREGIVER EXIT HOLD
+
+let exitTimer;
+let exitReady = false;
+
+function startExit() {
+
+    exitReady = false;
+
+    exitTimer = setTimeout(() => {
+
+        exitReady = true;
+
+        document.getElementById('exitButton').innerHTML =
+            "✓ Hold Complete - Tap to Exit";
+
+    }, 3000);
+
+}
+
+function cancelExit() {
+
+    clearTimeout(exitTimer);
+
+    if(!exitReady) {
+        document.getElementById('exitButton').innerHTML =
+            "🔒 Hold 3 Seconds for Caregiver Exit";
+    }
+
+}
+
+function exitCaregiver() {
+
+    if(exitReady) {
+
+        exitReady = false;
+
+        showScreen('pin');
+
+        document.getElementById('exitButton').innerHTML =
+            "🔒 Hold 3 Seconds for Caregiver Exit";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
